@@ -32,20 +32,20 @@
 7. **终审**（opus，独立上下文）：Critical 0 / Important 0 / Minor 6，按「Minor 也清零」全部修掉（提交 79a1483）：design 第九节 p3 的证据范围
    （macOS 的 Firefox 只有干跑证据）、checkout v6 起凭据存在 `$RUNNER_TEMP` 下的单独文件、tsdown 不受 TS 7 影响的前提、多实例用例结束时释放上下文、
    本节第 2 条的 project 名、vue 规则复用 `noSelfReference` 的正则。
-8. **CLAUDE.md** 三处改动 Hubery 2026-10-12 均同意。「TypeScript 锁在 6.x」一条在批准的措辞上补了终审指出的前提（壳不用 SFC 写）。
+8. **AGENTS.md** 三处改动 Hubery 2026-10-12 均同意。「TypeScript 锁在 6.x」一条在批准的措辞上补了终审指出的前提（壳不用 SFC 写）。
 9. **CI**：dev 上 run 38187868745 三个 job 全绿；两条实验分支已从本地与远端删除。
 
 ## 需要 Hubery 拍板的事
 
-### 一、CLAUDE.md 的三处改动（按全局规则须同意）
+### 一、AGENTS.md 的三处改动（按全局规则须同意）
 
 | # | 改哪里 | 改成什么 | 什么时候改 |
 | :-- | :-- | :-- | :-- |
-| 1 | 「触发式索引」表加一行（遗留问题第 8 项） | `\| 写浏览器测试，或新增会改 page 状态的自定义 command \| [`.docs/tech-stack.md`](.docs/tech-stack.md) 第六节「集成」一行 \| 测试依赖宿主系统默认的媒体状态，本地全绿、只在 CI 的 Linux WebKit 上红；或新 command 的状态跨用例、跨文件残留 \|` | 任务 9 |
+| 1 | 「触发式索引」表加一行（遗留问题第 8 项） | `\| 写浏览器测试，或新增会改 page 状态的自定义 command \| [`.docs/tech-stack.md`](../tech-stack.md) 第六节「集成」一行 \| 测试依赖宿主系统默认的媒体状态，本地全绿、只在 CI 的 Linux WebKit 上红；或新 command 的状态跨用例、跨文件残留 \|` | 任务 9 |
 | 2 | 「工程约定」里「TypeScript 锁在 6.x」一条（**只在任务 4 证实 tsdown 在 TS 7.0 下能生成 d.ts 时才改**） | 理由从「vue-tsc、typescript-eslint、tsdown 生成 d.ts 都依赖它」改为「vue-tsc、typescript-eslint 都依赖它（tsdown 装了 TS 7.0 会自动改用 tsgo 生成 d.ts，不受影响，实测见 tech-stack 第一节）」；末句「等这三者都声明支持 7 再议」改为「等这两者都声明支持 7 再议」 | 任务 9 |
 | 3 | 「当前状态」一行 | 「**当前状态：阶段 0（基建）已完成并关闭（遗留问题已清零），下一步是阶段 1（运行时 + liquid-text）。**」 | 任务 9，终审通过之后 |
 
-不同意的项：第 1 项从 todo 里划掉并注明「Hubery 未采纳」；第 2 项只改 tech-stack 与 design，CLAUDE.md 保留旧理由；第 3 项保持现状。
+不同意的项：第 1 项从 todo 里划掉并注明「Hubery 未采纳」；第 2 项只改 tech-stack 与 design，AGENTS.md 保留旧理由；第 3 项保持现状。
 
 ### 二、对外操作的授权
 
@@ -65,7 +65,7 @@
 ## 全局约束
 
 - 回答、注释、提交、文档一律简体中文；注释只写「为什么」。
-- 提交一律走 `/commit` skill（中文、conventional commits、不加 Co-Authored-By），正文每行不超过 100 字符（commitlint）。
+- 提交一律走 `$commit` skill（中文、conventional commits、不加 Co-Authored-By），正文每行不超过 100 字符（commitlint）。
 - 零消费方的定义一律删除；依赖方向 lint 规则不许为过 lint 放宽或加 disable 注释。
 - TypeScript 锁 6.x；已有依赖不升级；本计划不新增项目依赖（TS 7 实验只在 scratchpad 里装）。
 - 变异实验直接调 `node_modules/.bin/<工具>`，不走 `pnpm exec` / `pnpm run`；每次变异后 `cmp` 确认文件真的变了，再读测试结果。
@@ -117,7 +117,7 @@
 | `.docs/tech-stack.md` | 第一节 TS 7 一行；第六、九、十二节 Firefox 与 xvfb；第八节 release 一行 | 1、4、8 |
 | `.docs/design.md` | 第九节 p3 措辞；第十二节 Firefox / xvfb；第十三节夹具表；v7 一行 | 4、6、8 |
 | `.docs/todo.md` | 逐项勾掉；阶段 0 关闭 | 各任务、9 |
-| `CLAUDE.md` | 见「需要 Hubery 拍板的事」一 | 9 |
+| `AGENTS.md` | 见「需要 Hubery 拍板的事」一 | 9 |
 | `.docs/plans/2026-09-24-phase-0-leftovers.md` | 执行后补记「执行偏离」 | 9 |
 
 ---
@@ -190,7 +190,7 @@ Expected: eslint 0 problems（antfu 配置用 yaml-eslint-parser 解析 workflow
 `tech-stack.md` 第八节「Release」一行的「选型」列末尾补一句：「checkout 设 `persist-credentials: false`：可写 token 不留在 `.git/config` 里给 `pnpm install` 与测试读到」。
 `todo.md` 第 51 行的 `- [ ]` 改为 `- [x]`，行末补「（2026-09-24 已修；运行时证据要等第一次发版）」。
 
-- [ ] **Step 5：提交**（走 `/commit`）
+- [ ] **Step 5：提交**（走 `$commit`）
 
 建议信息：`ci: 发版 workflow 的 checkout 不再持久化可写 token`
 
@@ -221,9 +221,9 @@ Expected: 键里没有 `dev`、`commitlint`；eslint 0 problems（antfu 的 pack
 
 - [ ] **Step 4：文档**
 
-`todo.md` 第 54 行改 `- [x]`，行末补「（2026-09-24 已删；README 与 CLAUDE.md 本来就没提）」。
+`todo.md` 第 54 行改 `- [x]`，行末补「（2026-09-24 已删；README 与 AGENTS.md 本来就没提）」。
 
-- [ ] **Step 5：提交**（走 `/commit`）。这次提交本身经过 commit-msg 钩子，就是「删掉脚本后提交钩子照常工作」的证据：看到 commitlint 通过、提交成功。
+- [ ] **Step 5：提交**（走 `$commit`）。这次提交本身经过 commit-msg 钩子，就是「删掉脚本后提交钩子照常工作」的证据：看到 commitlint 通过、提交成功。
 
 建议信息：`chore: 删掉没有消费方的 dev 与 commitlint 脚本`
 
@@ -353,7 +353,7 @@ Expected: eslint 0 problems；unit 73 passed
 
 `todo.md` 第 56 行改 `- [x]`，行末补「（2026-09-24 已修：先复现构建失败，新用例先红后绿，删规则变异后恰好这 2 条红）」。
 
-- [ ] **Step 9：提交**（走 `/commit`）
+- [ ] **Step 9：提交**（走 `$commit`）
 
 建议信息：`fix(lint): 壳里经由包名引用内核改为拦截，这种写法构建不通`
 
@@ -432,13 +432,13 @@ Expected: `exit=0`；`[tsgo]` 计数为 0；`diff` 只可能有 chunk 哈希或�
 vue-tsc（Volar）、typescript-eslint（peer `>=4.8.4 <6.1.0`）都依赖这套 API → 锁 6。tsdown 0.23.0 不受影响：装了 TS 7.0 时 rolldown-plugin-dts 0.28.6 自动改用 tsgo 生成 d.ts（2026-09-24 在隔离目录实测，产物与 TS 6 <一致 / 差异写在这里>）；但它按版本前缀 `"7.0"` 判断，TS 7.1 会退回编译器 API 路径而失败，将来迁移时要先看它是否跟进
 ```
 
-`design.md` 第 409 行「TypeScript 锁 6.0.3（7 没有编译器 API）」保持不变（锁 6 的结论没变）。CLAUDE.md 那条等任务 9 按 Hubery 的答复改。
+`design.md` 第 409 行「TypeScript 锁 6.0.3（7 没有编译器 API）」保持不变（锁 6 的结论没变）。AGENTS.md 那条等任务 9 按 Hubery 的答复改。
 
-**若 Step 2 失败：** 把报错原文记进账本；`tech-stack.md` 第 16 行在结论后补「tsdown 0.23.0 在 TS 7.0 下实测失败：<报错>」，CLAUDE.md 不改。
+**若 Step 2 失败：** 把报错原文记进账本；`tech-stack.md` 第 16 行在结论后补「tsdown 0.23.0 在 TS 7.0 下实测失败：<报错>」，AGENTS.md 不改。
 
 `todo.md` 第 62 行改 `- [x]`，行末补一句实测结论。
 
-- [ ] **Step 5：提交**（走 `/commit`）
+- [ ] **Step 5：提交**（走 `$commit`）
 
 建议信息：`docs: 核实 TS 7.0 下 tsdown 生成 d.ts 的实际行为`
 
@@ -528,7 +528,7 @@ Expected: 恰好 1 条 FAIL；还原后 `cmp` 一致
 Run: `node_modules/.bin/eslint test/browser/host-fixtures.browser.test.ts playground/fixtures/many-instances.ts && node_modules/.bin/vue-tsc --noEmit`
 Expected: 0 problems；vue-tsc 无输出、exit 0
 
-- [ ] **Step 7：提交**（走 `/commit`）。todo 第 46 行**先不勾**：Linux 的数字要等任务 7。
+- [ ] **Step 7：提交**（走 `$commit`）。todo 第 46 行**先不勾**：Linux 的数字要等任务 7。
 
 建议信息：`test: many-instances 自检改为真的建上下文、数被挤掉的个数`
 
@@ -588,7 +588,7 @@ Expected: 每个内核恰好 1 条 FAIL（`计算值不是 rgb 形式…`），�
 Run: `node_modules/.bin/eslint playground test .docs/design.md && node_modules/.bin/vue-tsc --noEmit`
 Expected: 0 problems；vue-tsc exit 0
 
-- [ ] **Step 7：提交**（走 `/commit`）。todo 第 49 行先不勾。
+- [ ] **Step 7：提交**（走 `$commit`）。todo 第 49 行先不勾。
 
 建议信息：`test: modern-colors 自检加 display-p3，让 Linux 上也验一遍回读`
 
@@ -624,7 +624,7 @@ git switch -c lab/ff-headless-xvfb dev
 Run: `node_modules/.bin/eslint vitest.config.ts .github/workflows/ci.yml && node_modules/.bin/vue-tsc --noEmit`
 Expected: 0 problems；exit 0
 
-提交（走 `/commit`），建议信息：`ci: 实验：CI 里的 Firefox 全部 headless，仍套 xvfb`
+提交（走 `$commit`），建议信息：`ci: 实验：CI 里的 Firefox 全部 headless，仍套 xvfb`
 
 - [ ] **Step 2：从它切 bare 分支，去掉 xvfb**
 
@@ -633,7 +633,7 @@ git switch -c lab/ff-headless-bare
 ```
 
 `ci.yml` browser job 的最后一步改为 `- run: pnpm test --project browser`，上面那行注释删掉。
-提交（走 `/commit`），建议信息：`ci: 实验：浏览器测试不套 xvfb-run`
+提交（走 `$commit`），建议信息：`ci: 实验：浏览器测试不套 xvfb-run`
 
 - [ ] **Step 3：推两条分支**（沙箱外；已由计划授权）
 
@@ -742,7 +742,7 @@ Expected: 类型检查与 lint 为 0；测试全部通过。条数：unit 73（�
 - `design.md` 第十二节 swiftshader 那一行末尾的括号改为「CI 里三内核全部 headless，不需要 xvfb（实测见 tech-stack 第六节）」。
 - `todo.md` 第 46、49、59 行改 `- [x]`，各补一句证据（run id、数字）。
 
-- [ ] **Step 7：提交**（走 `/commit`）。配置与文档可分两次提交：
+- [ ] **Step 7：提交**（走 `$commit`）。配置与文档可分两次提交：
 
 建议信息：`ci: 浏览器测试全部 headless，去掉用不上的 xvfb`；`docs: 按 CI 实测改正 Firefox 与 WebGL 上限的说法`
 
@@ -758,10 +758,10 @@ Expected: 远端与本地都删掉；`git branch -a | grep lab/` 无输出
 
 ---
 
-### 任务 9：终审、CLAUDE.md、关闭阶段 0
+### 任务 9：终审、AGENTS.md、关闭阶段 0
 
 **Files:**
-- Modify: `CLAUDE.md`（按「需要 Hubery 拍板的事」一的答复）
+- Modify: `AGENTS.md`（按「需要 Hubery 拍板的事」一的答复）
 - Modify: `.docs/todo.md`（第 8 项；阶段 0 关闭的说明；第 70 行提醒）
 - Modify: `.docs/plans/2026-09-24-phase-0-leftovers.md`（补「执行偏离」）
 - Modify: `.docs/README.md`（plans 一行加上本计划）
@@ -771,25 +771,25 @@ Expected: 远端与本地都删掉；`git branch -a | grep lab/` 无输出
 按 executing-plans 的 Final Review：`review-package` 打包 `0de4ba5..HEAD`，派最强模型的 reviewer，附上本计划的「重点审查」原文与账本里的 `Ruling:`。
 Critical / Important 进一次修复（每条先写复现它的测试、见红再修）；Minor 按新规则**也要清零**（Hubery 2026-09-24 定：遗留问题包括 Minor 全部清零才推进），修不了的列给 Hubery。
 
-- [ ] **Step 2：CLAUDE.md**：只做 Hubery 同意的项（见上文表格）。第 1 项的原文：
+- [ ] **Step 2：AGENTS.md**：只做 Hubery 同意的项（见上文表格）。第 1 项的原文：
 
 ```markdown
-| 写浏览器测试，或新增会改 page 状态的自定义 command | [`.docs/tech-stack.md`](.docs/tech-stack.md) 第六节「集成」一行 | 测试依赖宿主系统默认的媒体状态，本地全绿、只在 CI 的 Linux WebKit 上红；或新 command 的状态跨用例、跨文件残留 |
+| 写浏览器测试，或新增会改 page 状态的自定义 command | [`.docs/tech-stack.md`](../tech-stack.md) 第六节「集成」一行 | 测试依赖宿主系统默认的媒体状态，本地全绿、只在 CI 的 Linux WebKit 上红；或新 command 的状态跨用例、跨文件残留 |
 ```
 
 - [ ] **Step 3：todo.md**
 
-第 65 行（CLAUDE.md 候选）改 `- [x]`（或注明「Hubery 未采纳」）；第 37 行那句改为「遗留问题已于 2026-09-24 全部清零（计划见 [`plans/2026-09-24-phase-0-leftovers.md`](plans/2026-09-24-phase-0-leftovers.md)），阶段 0 关闭」；
+第 65 行（AGENTS.md 候选）改 `- [x]`（或注明「Hubery 未采纳」）；第 37 行那句改为「遗留问题已于 2026-09-24 全部清零（计划见 [`plans/2026-09-24-phase-0-leftovers.md`](2026-09-24-phase-0-leftovers.md)），阶段 0 关闭」；
 第 70 行的提醒保留。
 
-- [ ] **Step 4：本计划补「执行偏离」**，把账本里的 `Ruling:` 与实测数字汇总进去；`.docs/README.md` 的 plans 一行加上「[阶段 0 遗留问题](plans/2026-09-24-phase-0-leftovers.md)」。
+- [ ] **Step 4：本计划补「执行偏离」**，把账本里的 `Ruling:` 与实测数字汇总进去；`.docs/README.md` 的 plans 一行加上「[阶段 0 遗留问题](2026-09-24-phase-0-leftovers.md)」。
 
 - [ ] **Step 5：最终门禁**（沙箱外）
 
 Run: `node_modules/.bin/vue-tsc --noEmit && node_modules/.bin/eslint && node_modules/.bin/vitest run --project unit --project dist <LOCAL_BROWSER> && git status --short`
 Expected: 全部为 0 / 通过；工作区只剩本任务的文档改动
 
-- [ ] **Step 6：提交**（走 `/commit`），推 dev（已授权），看 CI 全绿；删掉账本工作区目录。
+- [ ] **Step 6：提交**（走 `$commit`），推 dev（已授权），看 CI 全绿；删掉账本工作区目录。
 
 建议信息：`docs: 阶段 0 遗留问题清零，关闭阶段 0`
 
@@ -810,7 +810,7 @@ Expected: 全部为 0 / 通过；工作区只剩本任务的文档改动
 | 5 lint 放行构建不通的路 | 3 |
 | 6 Firefox headed | 7（实验）、8（定稿） |
 | 7 tsdown 与 TS 7 | 4 |
-| 8 CLAUDE.md 候选 | 9（须同意） |
+| 8 AGENTS.md 候选 | 9（须同意） |
 
 ### 计划阶段的干跑（2026-09-24）
 

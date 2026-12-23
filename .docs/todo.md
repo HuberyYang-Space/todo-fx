@@ -53,7 +53,7 @@ CI 全绿：dev 上 run 38187868745），**阶段 0 关闭**。
   默认把 `contents: write` 的 token 持久化进 git 配置（v6 起是 `$RUNNER_TEMP` 下被 include 的单独文件），之后的 `pnpm install` 与跑第三方代码的测试都读得到。加 `persist-credentials: false`
   （changelogithub 走环境变量里的 token 调 API，不需要 git 凭据）。2026-10-12 已修（changelogithub 15.0.5 的 git 子命令只有本地读操作）；运行时证据要等第一次发版
 - [x] **两个零消费方的脚本**：[`package.json`](../package.json) 的 `dev`（`tsdown --watch`，playground 的 alias 指向 `src`，没有东西读 watch 产物）与
-  `commitlint`（钩子直接 `pnpm exec commitlint`，不经过它）。按「零消费方一律删除」删掉，README 命令表与 CLAUDE.md 若提到要同步（2026-10-12 已删；README 与 CLAUDE.md 本来就没提）
+  `commitlint`（钩子直接 `pnpm exec commitlint`，不经过它）。按「零消费方一律删除」删掉，README 命令表与 AGENTS.md 若提到要同步（2026-10-12 已删；README 与 AGENTS.md 本来就没提）
 - [x] **lint 守卫放行了一条构建不通的路**：[`test/unit/eslint-guards.test.ts`](../test/unit/eslint-guards.test.ts) 放行 `src/vue/` 里
   `import '@huberyyang/todo-fx'`，但终审实测 tsdown 构建这种写法报 `UNRESOLVED_IMPORT`。把 vue 项的包名自引用改为拦截（提示指向 `'../index'`），
   放行用例改成拦截用例，并照例变异验证（2026-10-12 已修：先复现构建失败，新用例先红后绿，删规则变异后恰好这 2 条红）
@@ -63,7 +63,7 @@ CI 全绿：dev 上 run 38187868745），**阶段 0 关闭**。
 - [x] **tech-stack 第一节「tsdown 生成 d.ts 依赖 TS 编译器 API」待核实**：调研时读 rolldown-plugin-dts 0.28.6 源码发现它在 TS 7 下会改用 tsgo，
   tsdown 0.23.0 的 typescript peer 也包含 `^7.0.0`，这条锁 TS 6 的理由对 tsdown 可能不成立（vue-tsc 与 typescript-eslint 两条理由不受影响）。
   只读过源码、没实跑，核实后改正那一行（2026-10-12 实跑：TS 7.0.2 下走 tsgo，d.ts 与 TS 6 逐字节一致，这条理由对 tsdown 不成立，已改正；锁 6 的结论不变）
-- [x] **CLAUDE.md 候选（需 Hubery 同意）**：触发式索引补一行「写浏览器测试或新增自定义 command 之前 → [`tech-stack.md`](tech-stack.md) 第六节 →
+- [x] **AGENTS.md 候选（需 Hubery 同意）**：触发式索引补一行「写浏览器测试或新增自定义 command 之前 → [`tech-stack.md`](tech-stack.md) 第六节 →
   否则依赖宿主系统默认的媒体状态，只在 CI 的 WebKit 上红」（2026-10-12 Hubery 同意，已加进触发式索引）
 
 ## 阶段 1：运行时 + `liquid-text`

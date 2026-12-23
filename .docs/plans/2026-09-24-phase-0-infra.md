@@ -81,7 +81,7 @@
 | 16 | CI 的 `runs-on` 钉死 `ubuntu-24.04`，不用 `ubuntu-latest` | todo-scripts 用 `ubuntu-latest` | GitHub 会在 2026-10-19 ～ 11-19 分批把 `ubuntu-latest` 切到 26.04（[Changelog 2026-09-17](https://github.blog/changelog/2026-09-17-ubuntu-26-generally-available-and-latest-migration/)），切换会连带换掉软件渲染栈。钉住之后，换镜像是一次显式提交，换完重跑 WebGL 探针 |
 | 17 | **不缓存** Playwright 浏览器，每次 `playwright install --with-deps` | tech-stack 第九节定为「按 playwright 版本缓存 `~/.cache/ms-playwright`」 | [Playwright 官方文档](https://playwright.dev/docs/ci#caching-browsers)不推荐：恢复缓存与下载耗时相当，系统依赖本来就缓存不了。同镜像实测下载 Chromium 约 10 秒、Firefox 约 5 秒。缓存还得在键里带 OS 版本（Firefox / WebKit 按 Ubuntu 版本分构建，`runner.os` 区分不了），多出一步脚本却省不了几秒 |
 
-### 四、要改 CLAUDE.md 的地方（按全局规则须 Hubery 同意）
+### 四、要改 AGENTS.md 的地方（按全局规则须 Hubery 同意）
 
 任务 10 会做下面这些改动，审阅本计划即视为逐条确认；不同意的条目请在审阅时划掉：
 
@@ -117,7 +117,7 @@
   bumpp `^12.3.0`；`@antfu/ni ^30.6.0`；vite `^8.3.0`；vue 开发依赖 `^3.5.43`、peer `^3.5.0`（optional）；ogl `^1.0.11`（dependencies）。
 - 包：`name: @huberyyang/todo-fx`、`type: module`、`sideEffects: false`、`files: ["dist"]`、`publishConfig.access: public`；**不写 `engines`**；
   `exports` 由 tsdown 生成，不手写，也不要手写 `main` / `module` / `types`（`types` 一旦写进去，tsdown 不会再清掉它）。
-- 提交一律走 `/commit` skill（中文、不加 Co-Authored-By）；每个任务结束提交一次，同一次提交里勾掉 [`todo.md`](../todo.md) 对应的项。
+- 提交一律走 `$commit` skill（中文、不加 Co-Authored-By）；每个任务结束提交一次，同一次提交里勾掉 [`todo.md`](../todo.md) 对应的项。
 - 代码注释用简体中文，只写代码表达不出的「为什么」；不为过 lint 加 disable 注释。
 - 守卫写完必须逐个故意改坏、确认变红；**每次改坏后先 `cmp` 确认文件真的变了**，再读测试结果；还原后再 `cmp` 一次。
 - 依赖方向规则不许为了过 lint 放宽。
@@ -353,7 +353,7 @@ export {}
 
 - [ ] **步骤 5：重写 `.gitignore`**
 
-不照抄 todo-scripts 的模板：那份忽略了 `__snapshots__/`（tsnapi 快照必须进仓库，否则 CI 永远红）和 `CLAUDE.md`（本仓库的 CLAUDE.md 要提交）。
+不照抄 todo-scripts 的模板：那份忽略了 `__snapshots__/`（tsnapi 快照必须进仓库，否则 CI 永远红）和 `AGENTS.md`（本仓库的 AGENTS.md 要提交）。
 `.vitest` 是 Vitest 5 浏览器模式放失败截图的地方（`.vitest/attachments/`，干跑实测）。
 
 ```gitignore
@@ -443,7 +443,7 @@ Expected: `exit=0`
 
 - [ ] **步骤 10：提交**
 
-走 `/commit`，建议信息：`chore: 初始化包骨架与 TypeScript 配置`。
+走 `$commit`，建议信息：`chore: 初始化包骨架与 TypeScript 配置`。
 同一提交勾掉 [`todo.md`](../todo.md) 阶段 0 的「包骨架」「TypeScript」两项。
 
 ---
@@ -938,7 +938,7 @@ Expected: PASS，72 条用例全绿（约 2～3 秒）。
 
 - [ ] **步骤 10：提交**
 
-走 `/commit`，建议信息：`chore: 接入 ESLint 并用单测守住依赖方向规则`。勾掉 [`todo.md`](../todo.md) 的「lint」一项。
+走 `$commit`，建议信息：`chore: 接入 ESLint 并用单测守住依赖方向规则`。勾掉 [`todo.md`](../todo.md) 的「lint」一项。
 
 ---
 
@@ -973,7 +973,7 @@ Expected: 被 commit-msg 拦下，输出含 `subject may not be empty` 与 `type
 
 - [ ] **步骤 4：提交**
 
-走 `/commit`，建议信息：`chore: 接入 husky、lint-staged 与 commitlint`。提交过程本身会跑一次 pre-commit（lint-staged）与 commit-msg，确认两者都执行了。
+走 `$commit`，建议信息：`chore: 接入 husky、lint-staged 与 commitlint`。提交过程本身会跑一次 pre-commit（lint-staged）与 commit-msg，确认两者都执行了。
 勾掉 [`todo.md`](../todo.md) 的「提交钩子」一项。
 
 ---
@@ -1076,7 +1076,7 @@ Expected: `exit=0`
 
 - [ ] **步骤 8：提交**
 
-走 `/commit`，建议信息：`build: 接入 tsdown，并让 publint 与 attw 的问题直接中断构建`。勾掉 [`todo.md`](../todo.md) 的「构建」一项。
+走 `$commit`，建议信息：`build: 接入 tsdown，并让 publint 与 attw 的问题直接中断构建`。勾掉 [`todo.md`](../todo.md) 的「构建」一项。
 
 ---
 
@@ -1394,7 +1394,7 @@ Expected: `exit=0`
 
 - [ ] **步骤 8：提交**
 
-走 `/commit`，建议信息：`test: 接入 Vitest 浏览器模式，用已知结果探针证明三内核环境可信`。
+走 `$commit`，建议信息：`test: 接入 Vitest 浏览器模式，用已知结果探针证明三内核环境可信`。
 
 ---
 
@@ -1605,7 +1605,7 @@ Expected: `exit=0`
 
 - [ ] **步骤 10：提交**
 
-走 `/commit`，建议信息：`test: 加 dist project，用快照钉住公开 API，并证明 ogl 产物判据可信`。勾掉 [`todo.md`](../todo.md) 的「测试框架」一项。
+走 `$commit`，建议信息：`test: 加 dist project，用快照钉住公开 API，并证明 ogl 产物判据可信`。勾掉 [`todo.md`](../todo.md) 的「测试框架」一项。
 
 ---
 
@@ -2356,7 +2356,7 @@ Expected: 两次都是 `exit=0 reloads=0`，`Tests 183 passed`。变异：删掉
 
 - [ ] **步骤 10：提交**
 
-走 `/commit`，建议信息：`test: 复刻 my-blog 的 8 个宿主场景夹具，playground 与浏览器测试共用`。勾掉 [`todo.md`](../todo.md) 的「playground」一项。
+走 `$commit`，建议信息：`test: 复刻 my-blog 的 8 个宿主场景夹具，playground 与浏览器测试共用`。勾掉 [`todo.md`](../todo.md) 的「playground」一项。
 
 ---
 
@@ -2589,7 +2589,7 @@ Expected: 打印 `@antfu/ni` 的版本（证明 `release` 脚本里的 `nr` 能�
 
 - [ ] **步骤 6：提交**
 
-走 `/commit`，建议信息：`ci: 加 CI 与发版流程，最低 peer 版本 job 断言实际装到的版本`。勾掉 [`todo.md`](../todo.md) 的「CI 与发版流程」一项。
+走 `$commit`，建议信息：`ci: 加 CI 与发版流程，最低 peer 版本 job 断言实际装到的版本`。勾掉 [`todo.md`](../todo.md) 的「CI 与发版流程」一项。
 
 ---
 
@@ -2650,7 +2650,7 @@ CI 全绿后问：dev 合进 main 是开 PR（tech-stack 第八节的约定）�
 
 **文件：**
 - 修改：[`tech-stack.md`](../tech-stack.md)、[`design.md`](../design.md)、[`architecture.md`](../architecture.md)、[`todo.md`](../todo.md)、[`.docs/README.md`](../README.md)、
-  [`CLAUDE.md`](../../CLAUDE.md)（按「需要 Hubery 拍板的事」第四节，审阅时未被划掉的条目）
+  [`AGENTS.md`](../../AGENTS.md)（按「需要 Hubery 拍板的事」第四节，审阅时未被划掉的条目）
 
 文档是约束的来源，实测推翻了的说法不改，下一个会话会照着旧说法「修正」代码。每处改动都写成现行事实，理由与风险跟着走。
 
@@ -2730,9 +2730,9 @@ CI 全绿后问：dev 合进 main 是开 PR（tech-stack 第八节的约定）�
 
 - [ ] **步骤 5：.docs/README.md**
 
-索引表加一行：`| [plans/](plans/) | 执行某个阶段时；每个阶段开工前写一份，审阅通过再动手 |`。
+索引表加一行：`| [plans/](./) | 执行某个阶段时；每个阶段开工前写一份，审阅通过再动手 |`。
 
-- [ ] **步骤 6：CLAUDE.md（仅限 Hubery 审阅时同意的条目）**
+- [ ] **步骤 6：AGENTS.md（仅限 Hubery 审阅时同意的条目）**
 
 1. 「当前状态」一行改为：`**当前状态：阶段 0（基建）已完成，下一步是阶段 1（运行时 + liquid-text）。**`，后面那句「工具链未初始化 …工具链落地后在这里补上命令」换成下面的命令表：
 
@@ -2752,7 +2752,7 @@ CI 全绿后问：dev 合进 main 是开 PR（tech-stack 第八节的约定）�
 
 - [ ] **步骤 7：提交**
 
-走 `/commit`，建议信息：`docs: 按阶段 0 实测修订选型与架构文档，勾掉阶段 0`。
+走 `$commit`，建议信息：`docs: 按阶段 0 实测修订选型与架构文档，勾掉阶段 0`。
 
 ---
 

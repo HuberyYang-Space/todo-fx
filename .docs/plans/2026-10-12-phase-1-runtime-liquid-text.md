@@ -86,7 +86,7 @@ my-blog 的根元素有 `user-select: none`（看得见的字在画布上、能�
 内核只碰 `textEl` 的 inline color 与 `layerEl` 内部，碰不到根元素，所以这条只能由壳在根元素的 inline style 上加。
 建议在 [`todo.md`](../todo.md) 阶段 2「通用工厂与组件」一项里补上这条（任务 8 做）；不采纳的话阶段 2 保持现状、my-blog 接入时框选会露出选区色块。
 
-### 四、CLAUDE.md 的改动（按全局规则须同意）
+### 四、AGENTS.md 的改动（按全局规则须同意）
 
 | 改哪里 | 改成什么 | 什么时候改 |
 | :--- | :--- | :--- |
@@ -146,7 +146,7 @@ my-blog 的根元素有 `user-select: none`（看得见的字在画布上、能�
 ## 全局约束
 
 - 回答、注释、提交、文档一律简体中文；注释只写「为什么」。导出的声明上方注释写成 `/** */`（`slop/prefer-jsdoc`）。
-- 提交一律走 `/commit` skill（中文、conventional commits、不加 Co-Authored-By），正文每行不超过 100 字符（commitlint）；主题不要以大写英文单词开头（subject-case 会拒）。
+- 提交一律走 `$commit` skill（中文、conventional commits、不加 Co-Authored-By），正文每行不超过 100 字符（commitlint）；主题不要以大写英文单词开头（subject-case 会拒）。
 - 零消费方的定义一律删除；只被测试用的导出收窄成文件内可见（本计划里 `FrameState` 等类型不导出，测试从钩子签名里取）。
 - 依赖方向 lint 规则不许为过 lint 放宽或加 disable 注释；`no-console` 只放行 `warn` / `error`。
 - 本计划不新增、不升级任何依赖（ogl 已在 dependencies）。TypeScript 锁 6.x。
@@ -610,7 +610,7 @@ node_modules/.bin/vitest run --project unit && node_modules/.bin/vue-tsc --noEmi
 
 - [ ] **Step 5：提交**
 
-走 `/commit`，建议信息：`feat(compute): 加纯计算层：指数逼近、靠近度与参数表派生`。
+走 `$commit`，建议信息：`feat(compute): 加纯计算层：指数逼近、靠近度与参数表派生`。
 
 ---
 
@@ -885,7 +885,7 @@ python3 <scratchpad>/mutate.py . <scratchpad>/muts-raster.json test/browser/text
 
 - [ ] **Step 6：提交**
 
-走 `/commit`，建议信息：`feat(runtime): 文字光栅与画布定位，纹理按基线与字距对齐 DOM`。
+走 `$commit`，建议信息：`feat(runtime): 文字光栅与画布定位，纹理按基线与字距对齐 DOM`。
 
 ---
 
@@ -2438,7 +2438,7 @@ python3 <scratchpad>/mutate.py . <scratchpad>/muts-runtime.json test/browser/run
 
 - [ ] **Step 7：提交**
 
-走 `/commit`，建议信息：`feat(runtime): 加运行时骨架 defineEffect 与休眠、颜色、指针、重建、上下文等共享件`。
+走 `$commit`，建议信息：`feat(runtime): 加运行时骨架 defineEffect 与休眠、颜色、指针、重建、上下文等共享件`。
 
 ---
 
@@ -2940,7 +2940,7 @@ python3 <scratchpad>/mutate.py . <scratchpad>/muts-liquid.json test/browser/liqu
 
 - [ ] **Step 6：提交**
 
-走 `/commit`，建议信息：`feat(liquid-text): 搬入液态文字特效，颜色每帧读、alpha 乘进最终 alpha`。
+走 `$commit`，建议信息：`feat(liquid-text): 搬入液态文字特效，颜色每帧读、alpha 乘进最终 alpha`。
 
 ---
 
@@ -3166,7 +3166,7 @@ node_modules/.bin/vite build playground --outDir <scratchpad>/pg-out --emptyOutD
 
 - [ ] **Step 8：提交**
 
-走 `/commit`，建议信息：`feat: 公开入口导出 createLiquidText，playground 夹具接上真特效`。
+走 `$commit`，建议信息：`feat: 公开入口导出 createLiquidText，playground 夹具接上真特效`。
 
 ---
 
@@ -3250,11 +3250,11 @@ Critical / Important 当场修；Minor 也修（[`todo.md`](../todo.md) 规定�
 | [`todo.md`](../todo.md) | 勾掉阶段 1 的 6 项与「阶段 0 留下的注意事项」；写上完成日期、CI run 号；阶段 2 补 `user-select: none`（若拍板三采纳）；有遗留问题就列「阶段 1 遗留问题」 |
 | [`.docs/README.md`](../README.md) | 计划索引加本计划 |
 | 本计划 | 末尾补「执行偏离」 |
-| [`CLAUDE.md`](../../CLAUDE.md) | 只改「当前状态」一行（拍板四） |
+| [`AGENTS.md`](../../AGENTS.md) | 只改「当前状态」一行（拍板四） |
 
 - [ ] **Step 3：门禁与提交**
 
-跑本地门禁；走 `/commit` 提交文档（建议信息：`docs: 阶段 1 落地，按实现回写架构与设计文档`）；推 dev，看 CI 全绿。
+跑本地门禁；走 `$commit` 提交文档（建议信息：`docs: 阶段 1 落地，按实现回写架构与设计文档`）；推 dev，看 CI 全绿。
 
 - [ ] **Step 4：问 Hubery 要不要同步 main**
 
